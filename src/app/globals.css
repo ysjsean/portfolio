@@ -2470,7 +2470,4 @@ a.arrowLink {
     backdrop-filter: none;
     background: var(--bg);
   }
-  .portrait .flow {
-    animation: none;
-  }
 }
