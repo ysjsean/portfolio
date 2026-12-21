@@ -1,0 +1,37 @@
+{
+  "name": "sean-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --turbopack --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start",
+    "preview": "npm run build && next start --hostname 127.0.0.1 --port 3100",
+    "prepare:hosting": "node scripts/prepare-hosting.mjs",
+    "cloud:check": "node --env-file-if-exists=.env.local scripts/cloud.mjs check",
+    "cloud:import": "node --env-file-if-exists=.env.local scripts/cloud.mjs import",
+    "cloud:export": "node --env-file-if-exists=.env.local scripts/cloud.mjs export",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/sanitize-html": "^2.16.2",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.5.0",
+    "sanitize-html": "^2.19.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  }
+}

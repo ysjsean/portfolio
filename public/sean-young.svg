@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 62" fill="#242131" color="#7851c4">
+  <title>Sean Young</title>
+  <g id="sy">
+    <g transform="translate(12 1) skewX(-10)">
+      <path fill="currentColor" d="M31 0h7q3 0 3 3v12a9 9 0 0 0 18 0V3q0-3 3-3h7q3 0 3 3v12c0 10-6 18-15 21v2c0 15-10 22-25 22H19q-3 0-3-3v-6h8c12 0 20-7 20-17 0-10-6-17-16-18V3q0-3 3-3Z"/>
+      <path d="M45 2H16C6 2 0 9 0 18s6 14 15 14h10a3 3 0 0 1 0 6H4q-3 0-3 3v4q0 3 3 3h20c10 0 17-6 17-14S35 19 25 19h-9a3 3 0 0 1 0-6h29q3 0 3-3V5q0-3-3-3Z"/>
+      <path fill="currentColor" d="M28 3q0-3 3-3h7q3 0 3 3v12H28Z"/>
+    </g>
+    <path fill="#24b99c" d="M72 40h6v6h6v6h-6v6h-6v-6h-6v-6h6Z"/>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+# Dependencies and generated Next.js / TypeScript files
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.turbo/
+.cache/
+next-env.d.ts
+*.tsbuildinfo
+
+# Only the blank root template belongs in Git.
+.env*
+!/.env.example
+.envrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.crt
+
+# Local editor data, generated hosting folders and provider state
+.local/
+.archive/
+.vercel/
+.supabase/
+/supabase/.temp/
+/supabase/.branches/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+
+# Only branding and project fallback artwork belong in source control.
+# Screenshots, uploaded photos, video and the resume are packaged separately.
+/public/*
+!/public/sean-young.svg
+!/public/social-preview.png
+!/public/arduino.svg
+!/public/ntumami.svg
+!/public/comfortx.svg
+!/public/timetable.svg
+!/public/jarms.svg
+!/public/questionator.svg
+!/public/sudoku.svg
+!/public/slither-hostage.svg
+
+# Logs, local tooling and OS files
+*.log
+*.log.*
+npm-debug.log*
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*.bak
+/playwright-report/
+/test-results/

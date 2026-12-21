@@ -1,0 +1,859 @@
+[
+  {
+    "kind": "profile",
+    "name": "Sean Young",
+    "description": "At NCS, I build APIs that connect video systems. In my workshops, I give students a missing video feed and ask them where they’d look first.",
+    "slug": "profile0",
+    "tech": [],
+    "images": [
+      {
+        "path": "/sean-coding.png",
+        "alt": "Sean Young writing code at his workstation",
+        "caption": ""
+      }
+    ],
+    "visible": true,
+    "role": "Software engineer & aspiring educator",
+    "category": "Singapore  /  AI Engineer"
+  },
+  {
+    "kind": "experience",
+    "name": "NCS",
+    "description": "Built the API proxy connecting internal video services and redesigned an access tool so multiple admins could manage permissions independently.",
+    "slug": "experience1",
+    "tech": [
+      "Java",
+      "Spring Boot",
+      "React",
+      "TypeScript",
+      "Flask",
+      "SQLite"
+    ],
+    "images": [],
+    "visible": true,
+    "role": "AI Engineer · AI Factory",
+    "category": "Dec 2025 – Present",
+    "body": "<ul>\n<li>Contributed to database and API design for a multi-tenant system.</li>\n<li>Separated a Flask application into a React frontend and a Python backend.</li><li>Added bulk LDAP account creation and documented the handover for an intern.</li></ul>"
+  },
+  {
+    "kind": "experience",
+    "name": "StaffAny",
+    "description": "Built REST APIs that gave over 600 users real-time access to data and shipped a feature for requesting extra shifts.",
+    "slug": "experience2",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Hapi.js",
+      "PostgreSQL",
+      "Jest"
+    ],
+    "images": [
+      {
+        "path": "/staff.jpg",
+        "alt": "StaffAny team",
+        "caption": "StaffAny"
+      }
+    ],
+    "visible": true,
+    "role": "Software Engineer Intern",
+    "category": "Jul – Dec 2023",
+    "body": "<ul><li>Automated backend tests with Jest and planned acceptance tests with product and design.</li><li>Worked on payroll integration in a team of eight.</li></ul>"
+  },
+  {
+    "kind": "experience",
+    "slug": "klass",
+    "name": "KLASS Engineering and Solutions",
+    "description": "Built a browser interface for a four-legged robot. Operators could map a site, edit images and set waypoints without entering ROS or Linux commands.",
+    "visible": true,
+    "images": [],
+    "tech": [
+      "Python",
+      "Flask",
+      "SQLite",
+      "Robotics"
+    ],
+    "category": "Sep 2020 – Jul 2021",
+    "role": "Software Engineer · Intern, then part-time",
+    "body": "<ul><li>Designed a relational database and used Flask and SQLite to control access by role.</li><li>Returned part-time in March 2021. I onboarded two interns who began contributing within two weeks, reviewed code and tested deliverables.</li></ul>"
+  },
+  {
+    "kind": "experience",
+    "name": "FOX Networks Group Asia",
+    "description": "Monitored live sports broadcasts and responded to disruptions such as missing audio and black screens within five minutes.",
+    "slug": "experience3",
+    "tech": [
+      "Live operations",
+      "Incident response",
+      "Quality control"
+    ],
+    "images": [
+      {
+        "path": "/fox.jpg",
+        "alt": "FOX Networks Group Asia team",
+        "caption": "FOX Networks Group Asia"
+      }
+    ],
+    "visible": true,
+    "role": "Network Transmission Executive",
+    "category": "Oct 2018 – Oct 2019",
+    "body": "<ul>\n<li>Adjusted transmission schedules for live events that ran long or ended early. Checked incoming content against Singapore’s picture and audio quality requirements.</li>\n<li>Previously rotated through master control, media ingest and transmission from September 2017 to February 2018, routing satellite and fibre feeds for live broadcasts.</li></ul>"
+  },
+  {
+    "kind": "project",
+    "slug": "jarms",
+    "name": "JARMS",
+    "visible": true,
+    "images": [
+      {
+        "path": "/projects/jarms/queue.png",
+        "alt": "Guardian Watch operator dashboard with five active alerts sorted by urgency.",
+        "caption": "Live queue — operators can filter alerts by urgency and claim a case."
+      },
+      {
+        "path": "/projects/jarms/review.png",
+        "alt": "Audio playback and AI summary for an alert with no audible speech.",
+        "caption": "Review — an alert with no speech stays visible for a human decision."
+      },
+      {
+        "path": "/projects/jarms/actions.png",
+        "alt": "Case panel with a fictional resident profile and selectable response options.",
+        "caption": "Response — the operator checks the case details and chooses what to do next."
+      },
+      {
+        "path": "/projects/jarms/triage.png",
+        "alt": "Diagram showing urgency classification, a situation summary and responder recommendations.",
+        "caption": "Behind the dashboard — three outputs from the triage engine inform the operator’s decision."
+      }
+    ],
+    "featured": true,
+    "institution": "HackOMania 2026",
+    "team": "Group",
+    "category": "Competition",
+    "tech": [
+      "React",
+      "Supabase Realtime",
+      "PostgreSQL",
+      "FastAPI",
+      "Whisper",
+      "GPT-4o",
+      "Qwen"
+    ],
+    "description": "When a senior presses an alert button but says nothing, what should an operator see? Our four-person team built JARMS in 24 hours at HackOMania 2026 to help operators prioritise calls.",
+    "approach": "A button press and a short recording give responders little context. Three agents analyse speech, distress sounds and possible medical signals in parallel. The triage engine combines their findings into an urgency level, a summary and a suggested response.",
+    "source": "https://github.com/ysjsean/Project-JARMS",
+    "role": "I designed and built the Guardian Watch operator interface in React. I managed the dashboard state and connected it to Supabase Realtime so operators could follow a case from the incoming alert through review, assignment and resolution.",
+    "body": "<h3>Keeping the queue current</h3><p>Cases appear while audio analysis is still running. When Supabase signals a change, the dashboard fetches fresh case data from the API. If the connection drops, it tries to reconnect and polls the API in the meantime.</p><h3>Why silence needs a second look</h3><p>In the demo, the recording contains only a faint hum. The system flags the case for review instead of treating silence as evidence that the resident is safe. An operator can replay the audio, check the summary and choose a response.</p><h3>What we’d test next</h3><p>Background noise can obscure speech and other sounds. We’d test more languages and noisy recordings, then use responder feedback to check where the system assigns the wrong priority.</p>",
+    "cardSummary": "I built the operator dashboard for a four-person hackathon team, helping surface urgent alerts even when a caller is silent.",
+    "schedule": "Mar 2026 · 24 hours"
+  },
+  {
+    "kind": "project",
+    "visible": true,
+    "images": [
+      {
+        "path": "/projects/timetable/converter.png",
+        "alt": "Timetable to ICS Converter showing PDF upload, course review and calendar export controls.",
+        "caption": "Upload an NTU faculty teaching timetable, review the extracted classes and download an .ics calendar file."
+      },
+      {
+        "path": "/projects/timetable/workflow.png",
+        "alt": "Flowchart from PDF upload through YOLOv8 layout detection, time and week grid splitting, course extraction, date inference, merging, review and ICS export.",
+        "caption": "Extraction workflow — the converter maps each class to its teaching weeks and time slots, then merges matching entries for review."
+      }
+    ],
+    "slug": "timetable",
+    "name": "NTU Faculty Timetable to ICS Converter",
+    "team": "Solo",
+    "category": "Computer vision",
+    "tech": [
+      "Python",
+      "Streamlit",
+      "YOLOv8",
+      "Tesseract",
+      "OpenCV"
+    ],
+    "description": "I built this final-year project for NTU professors to import their teaching schedules into Google Calendar, Outlook or Apple Calendar. It relies on the specific PDF layout NTU uses for faculty timetables.",
+    "role": "I proposed and built this solo project at NTU in 2024–25. I trained a YOLOv8 model to recognise NTU’s faculty timetable grid, wrote the extraction rules and built a Streamlit interface for reviewing classes before export.",
+    "approach": "OpenCV prepares each page for analysis. YOLOv8 locates the timetable cells and Tesseract reads the text. The position of each class in the grid tells the converter which teaching weeks and time slots apply.",
+    "source": "https://github.com/ysjsean/fyp-timetable-extraction-app",
+    "demo": "https://ysjsean-fyp-timetable-extraction.streamlit.app/",
+    "featured": true,
+    "institution": "NTU",
+    "body": "<h3>When a weekly event gets the dates wrong</h3><p>A class might run on alternate weeks, share a cell with another class or fall on a holiday. I split stacked course blocks, used the Week 1 header to calculate dates and gave holidays priority over scheduled classes.</p><h3>Checking the results</h3><p>I measured approximately 80–85% extraction accuracy on teaching timetables for NTU EEE professors. Before downloading the .ics file, users can correct course codes, groups, rooms and times or add a class the converter missed.</p>",
+    "report": "https://github.com/ysjsean/fyp-timetable-extraction-app/blob/main/report/FYP_Report.pdf",
+    "cardSummary": "I built a PDF-to-calendar converter that achieved 80–85% extraction accuracy on NTU EEE faculty timetables.",
+    "schedule": "Aug 2024 – May 2025"
+  },
+  {
+    "kind": "project",
+    "visible": true,
+    "images": [],
+    "slug": "ntumami",
+    "name": "NTUmami",
+    "team": "Group",
+    "category": "Full stack",
+    "tech": [
+      "PHP",
+      "SQL",
+      "JavaScript",
+      "HTML5",
+      "CSS3"
+    ],
+    "description": "A campus food ordering portal where NTU students can find open stalls, order a meal and track it through pickup.",
+    "role": "I worked with Bryan Koh Zhe Qi on this two-person project for NTU’s IE4727 course. I designed the relational database and built sign-up, login, the cart, checkout, payment flow and both the vendor and administrator dashboards.",
+    "approach": "Our course ruled out AJAX, JSON, templates and libraries. We used PHP and SQL to connect the student and vendor workflows. The database keeps individual food items separate from the order, so a single checkout can contain several items.",
+    "source": "https://github.com/ysjsean/NTUmami",
+    "demo": null,
+    "featured": true,
+    "institution": "NTU",
+    "body": "<h3>From checkout to collection</h3><p>Students can filter stalls by location, cuisine and dietary needs. After checkout, the vendor sees the incoming order and moves it from pending to preparing to ready for pickup. The student marks each item as collected.</p><h3>Two dashboards, different jobs</h3><p>I gave vendors controls for opening their stall, updating food listings and managing orders. Their summary shows revenue and best-selling items. Administrators manage the canteens, stalls and vendor accounts across campus.</p>",
+    "cardSummary": "I designed the database and built checkout and vendor tools for a campus food ordering portal.",
+    "schedule": "Sep – Nov 2024"
+  },
+  {
+    "kind": "project",
+    "visible": true,
+    "images": [],
+    "slug": "comfortx",
+    "name": "ComfortX",
+    "team": "Group",
+    "category": "Frontend",
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "description": "A simulated storefront for an ergonomic mouse. Visitors can explore product features, read reviews and try the trade-in and checkout flows.",
+    "role": "I led a two-person team and built the homepage, product information pages, reviews, sign-up and login screens, trade-in form and checkout flow. Min Htet Paing created the menu and cart layouts, and I implemented their interactive behaviour.",
+    "approach": "For NTU’s CS2024 web project, we used HTML5, CSS3, Bootstrap and JavaScript to simulate a shopping experience entirely in the browser.",
+    "source": "https://github.com/ysjsean/ComfortX",
+    "demo": null,
+    "featured": false,
+    "institution": "NTU",
+    "body": "<h3>Explaining the product</h3><p>I built a page showing how button remapping, macros, profiles and DPI settings could help in everyday tasks. One example shows how a side button could undo an edit.</p><h3>Simulating a purchase</h3><p>The homepage advertises a 20% discount for trading in an old mouse. The site includes a trade-in form, a shopping cart and a simulated checkout with an order confirmation screen.</p>",
+    "cardSummary": "A simulated mouse store where shoppers can read reviews, trade in a device and try checkout.",
+    "schedule": "Nov 2024"
+  },
+  {
+    "kind": "community",
+    "slug": "world-x-central",
+    "visible": true,
+    "name": "World X at ITE College Central",
+    "category": "World X",
+    "role": "Human Library & Job Taster",
+    "description": "I returned to ITE as a software engineer to give students two ways to explore the job.",
+    "body": "<p><strong>Human Library.</strong> At station 8, students could ask me about the move from school to a first tech job, finding internships and what I do beyond writing code.</p><p><strong>Job Taster.</strong> I gave students a video system to troubleshoot. They had to choose which layer to investigate, ask for evidence and explain their reasoning.</p><blockquote>Over lunch, I ended up talking one-to-one with a student about a much bigger question than what a software engineer does. We talked about finding purpose in life and figuring out which direction to take next.</blockquote>",
+    "images": [
+      {
+        "path": "/world-x-central/conversation.webp",
+        "alt": "Sean listening to a student beside the ITE Alumni sign at station 8.",
+        "caption": "Human Library · Talking one-to-one about working in software engineering."
+      },
+      {
+        "path": "/world-x-central/questions.webp",
+        "alt": "Sean holding a microphone beside a screen of career discussion prompts.",
+        "caption": "What skills do you need, and what makes the work rewarding?"
+      },
+      {
+        "path": "/world-x-central/investigation.webp",
+        "alt": "Students gathered around a table as Sean presents a video system diagram.",
+        "caption": "Job Taster · Choosing which part of the system to investigate first."
+      },
+      {
+        "path": "/world-x-central/sharing.webp",
+        "alt": "Sean speaking into a microphone beside a presentation board.",
+        "caption": "Sharing my experience as an ITE alumnus."
+      },
+      {
+        "path": "/world-x-central/hall.webp",
+        "alt": "The Human Library hall with tables and career profiles at ITE College Central.",
+        "caption": "The Human Library stations at ITE College Central."
+      },
+      {
+        "path": "/world-x-central/profile.webp",
+        "alt": "Sean’s software engineer profile board listing career paths and discussion topics.",
+        "caption": "Station 8 · From finding internships to building a portfolio."
+      },
+      {
+        "path": "/world-x-central/team.webp",
+        "alt": "World X volunteers gathered behind illuminated World X letters.",
+        "caption": "The World X team at ITE College Central."
+      }
+    ],
+    "tech": [],
+    "schedule": "6–7 October 2026",
+    "volunteerGroup": "tac"
+  },
+  {
+    "kind": "community",
+    "name": "My first World X at ITE College East",
+    "description": "I returned to ITE to run six Job Taster sessions in one day, giving students a chance to try their hand at product engineering.",
+    "slug": "community7",
+    "tech": [],
+    "images": [
+      {
+        "path": "/world-x-east/presentation.webp",
+        "alt": "Sean presenting the NCS video intelligence team’s work to students at ITE College East.",
+        "caption": "Introducing the video systems I work on and where a product engineer fits in."
+      },
+      {
+        "path": "/world-x-east/questions.webp",
+        "alt": "Sean beside a screen with prompts about work, colleagues and job satisfaction.",
+        "caption": "Opening the floor to questions about working in tech."
+      },
+      {
+        "path": "/world-x-east/room.webp",
+        "alt": "Workshop tables facing three World X screens at ITE College East.",
+        "caption": "The room before the first session."
+      },
+      {
+        "path": "/world-x-east/poster.webp",
+        "alt": "Sean holding the Product Engineer Job Taster poster in front of the World X screen.",
+        "caption": "My first World X as a volunteer at ITE College East."
+      }
+    ],
+    "visible": true,
+    "category": "World X",
+    "body": "<p><strong>The case.</strong> A video feed had gone missing. Without laptops or code, each group drew the system, debated where the request went wrong and explained how they would fix it.</p><blockquote>I was only five months into my first job. Watching the students disagree and work it out together made me realise how much I could share while I was still figuring things out myself.</blockquote>",
+    "role": "Job Taster · Product Engineering",
+    "schedule": "15 April 2026",
+    "volunteerGroup": "tac"
+  },
+  {
+    "kind": "community",
+    "slug": "bowen",
+    "name": "Day X at Bowen Secondary School",
+    "description": "I worked with Secondary 2 classes of about 40 students. With the facilitators helping everyone stay focused, I asked each group to explain how they reached their answer.",
+    "visible": true,
+    "images": [
+      {
+        "path": "/day-x-bowen/presentation.webp",
+        "alt": "Sean explaining engineering roles to a Secondary 2 class at Bowen Secondary School.",
+        "caption": "Comparing the work of software, systems and product engineers."
+      },
+      {
+        "path": "/day-x-bowen/classroom.webp",
+        "alt": "A laptop displaying the Day X programme in a classroom with desks arranged in groups.",
+        "caption": "Setting up the classroom for Day X."
+      },
+      {
+        "path": "/day-x-bowen/volunteers.webp",
+        "alt": "Day X volunteers taking a group selfie in the classroom.",
+        "caption": "The volunteer team at Bowen Secondary School."
+      },
+      {
+        "path": "/day-x-bowen/atrium.webp",
+        "alt": "A large geometric bear holding a red heart in the school atrium.",
+        "caption": "A familiar sight for Bowen students."
+      }
+    ],
+    "tech": [],
+    "category": "Day X",
+    "body": "<p><strong>Questions from the class.</strong> One student wanted to know how to work at NASA. Another asked which programming language to learn first. When someone asked whether AI would replace us, we talked about how to use it without letting it do our thinking for us.</p><blockquote>At 13 or 14, they were still imagining so many different futures. I wanted to give them more possibilities to explore before they felt they had to choose one.</blockquote>",
+    "role": "Product Engineering · Secondary 2",
+    "schedule": "25 May 2026",
+    "volunteerGroup": "tac"
+  },
+  {
+    "kind": "community",
+    "name": "Canva for Kids",
+    "description": "With volunteers from NCS, I helped children aged 8–12 build confidence with digital design over two sessions.",
+    "slug": "community8",
+    "tech": [],
+    "images": [
+      {
+        "path": "/canva-kids/team.webp",
+        "alt": "NCS volunteers standing in front of the Introduction to Canva workshop slide.",
+        "caption": "29 January 2026 · The NCS volunteer team at our first Canva for Kids session."
+      },
+      {
+        "path": "/canva-kids/classroom.webp",
+        "alt": "Children and volunteers looking at a projected design featuring a flying train above the Singapore skyline.",
+        "caption": "Exploring technology through digital design with the children."
+      }
+    ],
+    "visible": true,
+    "category": "NCS × Life Community · Friends2Gather",
+    "body": "<p><strong>29 January.</strong> We introduced text, shapes and Magic Media so the children could experiment without worrying about clicking the wrong thing.</p><p><strong>7 February.</strong> After a quick recap, the children chose their own templates, colours and graphics for a technology-themed design.</p><blockquote>I loved watching the moment they realised they could make something on their own. Some finished one design and went straight on to the next.</blockquote>",
+    "schedule": "29 January & 7 February 2026",
+    "volunteerGroup": "corporate"
+  },
+  {
+    "kind": "community",
+    "name": "TOUCH Young Arrows",
+    "description": "I lead a team of about 13 volunteers supporting around 10 children aged 5–14 from low-income families. We coach them in English and maths, play games and make time for mentoring.",
+    "slug": "community9",
+    "tech": [],
+    "images": [
+      {
+        "path": "/tya/classroom.webp",
+        "alt": "Sean and two volunteers facing children seated in a classroom.",
+        "caption": "A Saturday session with TOUCH Young Arrows."
+      },
+      {
+        "path": "/tya/teamwork.webp",
+        "alt": "Children and volunteers arranging paper tiles with red lines on the floor.",
+        "caption": "Working together to connect the lines."
+      },
+      {
+        "path": "/tya/balloons.webp",
+        "alt": "Children and volunteers playing with blue and pink balloons in a courtyard.",
+        "caption": "Taking the balloon game outside."
+      }
+    ],
+    "visible": true,
+    "category": "Every Saturday",
+    "body": "<p><strong>2022 · Volunteer</strong><br>I started by coaching children in English and maths.</p><p><strong>2023 · Main support</strong><br>I took on more responsibility for organising our weekly sessions.</p><p><strong>2024 · Club Leader</strong><br>I coordinate schedules, work with parents and TOUCH staff, and organise events including Family Day and Meet the Parents and Teachers’ Day.</p>",
+    "volunteerGroup": "ongoing",
+    "schedule": "August 2022 – present",
+    "role": "Club Leader"
+  },
+  {
+    "kind": "about",
+    "name": "I like figuring out how things work and how to explain them.",
+    "description": "At NCS, I work on the APIs that connect video services. I enjoy following a problem from the screen a person sees to the code that runs behind it.",
+    "slug": "about11",
+    "tech": [],
+    "images": [],
+    "visible": true,
+    "body": "<p>Outside work, I tutor children and design workshops where students try engineering for themselves. I want to bring that mix of building and teaching into tech education.</p>"
+  },
+  {
+    "kind": "milestone",
+    "name": "A small step up",
+    "description": "",
+    "slug": "milestone12",
+    "tech": [],
+    "images": [],
+    "visible": true,
+    "category": "Primary & secondary school",
+    "body": "<ul><li>Sat for English and Maths at PSLE and scored <strong>88</strong>.</li><li>Moved from Normal Technical to Normal Academic.</li><li>Started to believe I could go further than I’d imagined.</li></ul>"
+  },
+  {
+    "kind": "milestone",
+    "name": "The detour that changed things",
+    "description": "",
+    "slug": "milestone13",
+    "tech": [],
+    "images": [],
+    "visible": true,
+    "category": "ITE  /  2014–2018",
+    "body": "<ul><li>Completed Nitec in Social Media & Web Development.</li><li>Met the GPA requirement for poly, but every application was rejected.</li><li>Enrolled in Higher Nitec in Broadcast & Media Technology and began taking on leadership roles.</li><li>Topped my course and earned the <strong>Gold Course Medal</strong>.</li></ul>"
+  },
+  {
+    "kind": "milestone",
+    "name": "Finding my people",
+    "description": "",
+    "slug": "milestone14",
+    "tech": [],
+    "images": [],
+    "visible": true,
+    "category": "NYP  /  2018–2021",
+    "body": "<ul><li>Found friends who helped me feel at home.</li><li>Started a peer tutoring programme and led <strong>12 tutors</strong>.</li><li>Served as DMIT Club vice president and led a team of 14.</li><li>Made the Director’s List three years in a row and graduated with <strong>Merit and a 3.91/4.00 GPA</strong>.</li></ul>"
+  },
+  {
+    "kind": "milestone",
+    "name": "Learning to pace myself",
+    "description": "",
+    "slug": "milestone15",
+    "tech": [],
+    "images": [
+      {
+        "path": "/graduation.png",
+        "alt": "Sean in his NTU graduation gown beside a neighbourhood playground",
+        "caption": "NTU graduation, 2025"
+      }
+    ],
+    "visible": true,
+    "category": "NTU  /  2021–2025",
+    "body": "<ul><li>Failed the same module three times.</li><li>Learned to plan around my energy with support from the people who stood by me.</li><li>Proposed my own final year project to convert NTU professors’ teaching timetables into calendar events.</li><li>Graduated <strong>with honours</strong> in Information Engineering and Media.</li></ul>"
+  },
+  {
+    "kind": "milestone",
+    "name": "Back in an ITE classroom",
+    "description": "",
+    "slug": "milestone16",
+    "tech": [],
+    "images": [],
+    "visible": true,
+    "category": "Today  /  NCS & volunteering",
+    "body": "<ul><li>Build APIs for video intelligence systems at NCS.</li><li>Returned to ITE to run <strong>six Job Taster sessions</strong> in one day.</li><li>Design workshops that let students try engineering for themselves.</li><li>Working towards a career in technology education.</li></ul>"
+  },
+  {
+    "kind": "project",
+    "slug": "arduino",
+    "name": "Life-size Arduino Tetris",
+    "description": "Our nine-person NTU team built a life-size arcade cabinet with a programmable LED grid, illuminated buttons and separate displays for the score and high score.",
+    "visible": true,
+    "images": [
+      {
+        "path": "/projects/arduino/cabinet.webp",
+        "alt": "Finished cabinet with LED grid, score displays, next tile window and arcade controls.",
+        "caption": "The finished cabinet with its six-button controller."
+      },
+      {
+        "path": "/projects/arduino/prototype.webp",
+        "alt": "Arduino, breadboards, arcade buttons and parallel LED strips on a workbench.",
+        "caption": "Testing the controls and LED strips on the bench."
+      },
+      {
+        "path": "/projects/arduino/assembly.webp",
+        "alt": "Team members measuring an LED strip against the cabinet frame.",
+        "caption": "Checking the LED spacing against the frame."
+      },
+      {
+        "path": "/projects/arduino/wiring.webp",
+        "alt": "Rear of the cabinet showing bundled wires and the backs of the score displays.",
+        "caption": "Behind the board, wiring connects the grid and score displays."
+      },
+      {
+        "path": "/projects/arduino/team.webp",
+        "alt": "Nine NTU teammates posing with the working LED cabinet.",
+        "caption": "Our nine-person NTU team with the game running."
+      }
+    ],
+    "tech": [
+      "Arduino Mega 2560",
+      "Adafruit NeoPixel",
+      "WS2812",
+      "SPI",
+      "TMRpcm",
+      "Tinkercad"
+    ],
+    "institution": "NTU",
+    "category": "Embedded systems",
+    "team": "Group",
+    "role": "As technical lead on the software team, I helped resolve game logic issues and coordinated tasks in Trello with our hardware and design teammates.",
+    "approach": "An Arduino Mega 2560 reads six arcade buttons. The game software uses Adafruit NeoPixel to light individual WS2812 LEDs on the board. Two seven-segment displays show the current score and the high score.",
+    "source": "https://github.com/ysjsean/Arduino_Tetris_Game",
+    "featured": true,
+    "body": "<h3>Testing before the parts arrived</h3><p>I set up an Arduino simulator so we could test the game logic while we waited for hardware. Once the parts arrived, we could check the physical buttons and LED strips against the behaviour we expected.</p><h3>Bringing the cabinet together</h3><p>We used larger buttons for Start and Hard Drop and four smaller ones for movement and rotation. A desktop speaker played the soundtrack while a separate amplified speaker handled sound effects.</p><p>We showcased the finished cabinet during the engineering accreditation review for our degree programme.</p>",
+    "cardSummary": "I led software development on a nine-person team building a life-size Tetris game with an LED grid and arcade buttons.",
+    "video": "/projects/arduino/tetris.mp4",
+    "schedule": "Sep – Nov 2022"
+  },
+  {
+    "kind": "skill",
+    "slug": "languages",
+    "name": "Languages",
+    "description": "",
+    "visible": true,
+    "images": [],
+    "tech": [
+      "TypeScript",
+      "JavaScript",
+      "Python",
+      "Java",
+      "C#"
+    ]
+  },
+  {
+    "kind": "skill",
+    "slug": "web",
+    "name": "Web & APIs",
+    "description": "",
+    "visible": true,
+    "images": [],
+    "tech": [
+      "React",
+      "HTML5",
+      "CSS3",
+      "Node.js",
+      "Hapi.js",
+      "Spring Boot",
+      "Flask"
+    ]
+  },
+  {
+    "kind": "skill",
+    "slug": "data",
+    "name": "Data & computer vision",
+    "description": "",
+    "visible": true,
+    "images": [],
+    "tech": [
+      "PostgreSQL",
+      "MySQL",
+      "SQLite",
+      "YOLOv8",
+      "OpenCV",
+      "Tesseract"
+    ]
+  },
+  {
+    "kind": "skill",
+    "slug": "tools",
+    "name": "Testing & collaboration",
+    "description": "",
+    "visible": true,
+    "images": [],
+    "tech": [
+      "Jest",
+      "GitHub",
+      "GitLab",
+      "Jira",
+      "Confluence",
+      "VS Code"
+    ]
+  },
+  {
+    "kind": "community",
+    "slug": "peer",
+    "name": "Peer tutoring",
+    "description": "I started a peer tutoring programme at NYP and led a team of 12 tutors.",
+    "visible": true,
+    "images": [],
+    "tech": [],
+    "category": "NYP · DMIT",
+    "body": "<p>As module leader, I organised support for classmates who needed another way to work through the concepts taught in class.</p>",
+    "volunteerGroup": "past",
+    "schedule": "April 2019 – February 2020"
+  },
+  {
+    "kind": "community",
+    "visible": true,
+    "tech": [],
+    "images": [
+      {
+        "path": "/future-me/group.webp",
+        "alt": "Students and volunteers gathered for a group photo at the Future Me pilot at ITE College Central.",
+        "caption": "Future Me pilot at ITE College Central · 11 August 2026"
+      }
+    ],
+    "slug": "future-me",
+    "name": "Future Me at ITE College Central",
+    "category": "ITE Mentoring Collective",
+    "schedule": "11 August 2026",
+    "description": "I joined the Future Me pilot to find out whether ITE students wanted a mentoring programme and what they would want from a mentor.",
+    "volunteerGroup": "tac",
+    "body": "<p><strong>Small-group conversations.</strong> I shared my route from ITE to university. We talked about choosing a course, coping with setbacks and figuring out what to try next.</p><p><strong>What happens next.</strong> Student feedback will guide whether Future Me becomes a formal programme and what future sessions cover.</p><blockquote>Every polytechnic I applied to after Nitec turned me down. When we talked about what to do when a plan falls through, I could share what that felt like.</blockquote>"
+  },
+  {
+    "kind": "community",
+    "visible": true,
+    "tech": [],
+    "images": [],
+    "slug": "dmit-club",
+    "name": "Vice President, DMIT Club",
+    "category": "Nanyang Polytechnic",
+    "schedule": "October 2019 – September 2020",
+    "description": "I worked with a committee of 10–15 students and coordinated 20 mentors for an orientation welcoming 300–400 freshmen. I also helped manage budgets and organise student showcases.",
+    "volunteerGroup": "past"
+  },
+  {
+    "kind": "community",
+    "visible": true,
+    "tech": [],
+    "images": [],
+    "slug": "celebration-of-learning",
+    "name": "Celebration of Learning",
+    "category": "Beyond Social Services",
+    "schedule": "October – November 2019",
+    "description": "I went door to door to invite families, helped plan the event and led the family photo booth at a celebration attended by about 200 people at the NUS Ngee Ann Kongsi Auditorium.",
+    "volunteerGroup": "past"
+  },
+  {
+    "kind": "community",
+    "visible": true,
+    "tech": [],
+    "images": [],
+    "slug": "bright-hill",
+    "name": "ACTION for the COMMUNITY",
+    "category": "NYP · Bright Hill Evergreen Home",
+    "schedule": "May 2019",
+    "description": "We brought games, karaoke and conversation to residents who couldn’t travel to campus.",
+    "volunteerGroup": "past"
+  },
+  {
+    "kind": "community",
+    "visible": true,
+    "tech": [],
+    "images": [],
+    "slug": "seniors-party",
+    "name": "Party for Senior Citizens",
+    "category": "Nanyang Polytechnic",
+    "schedule": "May 2019",
+    "description": "We welcomed 120 seniors to campus for performances, games and group activities.",
+    "volunteerGroup": "past"
+  },
+  {
+    "kind": "community",
+    "visible": true,
+    "tech": [],
+    "images": [],
+    "slug": "ite-library",
+    "name": "Library Club member and committee adviser",
+    "category": "ITE",
+    "schedule": "January 2014 – December 2017",
+    "description": "I handled loans, stocktaking and book repairs, helped introduce the library to over 200 students through tours and CCA fairs, and trained the incoming committee.",
+    "volunteerGroup": "past"
+  },
+  {
+    "visible": true,
+    "images": [],
+    "tech": [],
+    "kind": "community",
+    "slug": "science-technology-challenge",
+    "name": "Science & Technology Challenge",
+    "category": "Nanyang Polytechnic",
+    "role": "Assistant Student Organiser · NYP",
+    "schedule": "AY 2019/20",
+    "volunteerGroup": "past",
+    "description": "I helped organise the Science & Technology Challenge as a student volunteer at Nanyang Polytechnic."
+  },
+  {
+    "kind": "project",
+    "slug": "questionator",
+    "name": "Questionator",
+    "visible": true,
+    "images": [],
+    "featured": false,
+    "institution": "NTU",
+    "team": "Group",
+    "category": "Full stack",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Ant Design",
+      "Java",
+      "Android",
+      "Node.js",
+      "Express",
+      "MySQL"
+    ],
+    "description": "A quiz app with a web interface for hosts and an Android app for players. Players enter a four-digit PIN to join a quiz.",
+    "approach": "For NTU’s IM2073 course, my teammate and I built a React and TypeScript dashboard for quiz hosts and a Java app for Android players. Both clients connect to a Node.js and Express REST API backed by MySQL.",
+    "source": "https://github.com/ysjsean/IDP-Project-3",
+    "body": "<h3>Running a quiz</h3><p>Hosts manage topics, multiple-choice questions and answers on the web. Starting a quiz generates a session PIN. Players enter it on Android, answer one question at a time and receive feedback on their answers.</p><h3>Connecting the two clients</h3><p>In the development setup, the web and Android clients connect to the same Express server over a local network. The Android app checks the session PIN through the API, retrieves questions and submits responses.</p>",
+    "cardSummary": "Hosts run quizzes on the web. Players join from Android phones with a four-digit PIN.",
+    "schedule": "Mar – Apr 2022"
+  },
+  {
+    "kind": "project",
+    "slug": "sudoku",
+    "name": "Sudoku",
+    "visible": true,
+    "images": [
+      {
+        "path": "/projects/sudoku/easy.png",
+        "alt": "Easy Sudoku grid with yellow squares for missing numbers",
+        "caption": "Easy mode"
+      },
+      {
+        "path": "/projects/sudoku/medium.png",
+        "alt": "Medium Sudoku puzzle with blank squares highlighted in yellow",
+        "caption": "Medium mode"
+      },
+      {
+        "path": "/projects/sudoku/hard.png",
+        "alt": "Hard Sudoku grid with fewer starting numbers",
+        "caption": "Hard mode"
+      },
+      {
+        "path": "/projects/sudoku/complete.png",
+        "alt": "Completed Sudoku grid with the progress bar at 100%",
+        "caption": "Completed puzzle"
+      },
+      {
+        "path": "/projects/sudoku/ranking.png",
+        "alt": "Scoreboard showing completion times by difficulty",
+        "caption": "Original scoreboard (offline)"
+      }
+    ],
+    "featured": false,
+    "institution": "NTU",
+    "team": "Group",
+    "category": "Desktop application",
+    "tech": [
+      "Java",
+      "Swing",
+      "AWS",
+      "Object-oriented programming"
+    ],
+    "description": "My teammate and I built a Java Swing Sudoku game for NTU’s IM1003 Object-Oriented Programming course. We earned an A+ for the project.",
+    "approach": "Players choose Easy, Medium or Hard. The game checks each answer immediately and shows how much of the puzzle is complete. The original scoreboard ranked players by completion time. Its AWS hosting has since been discontinued.",
+    "source": "https://github.com/chongwei49/SudokuProject",
+    "role": "I built the main menu, random puzzle generator and scoreboard, and set up the database on AWS.",
+    "cardSummary": "A desktop Sudoku game with randomly generated puzzles, three difficulty levels and instant feedback.",
+    "schedule": "Apr 2022"
+  },
+  {
+    "kind": "project",
+    "slug": "slither-hostage",
+    "name": "Slither Hostage",
+    "visible": true,
+    "images": [
+      {
+        "path": "/projects/slither-hostage/main-menu.webp",
+        "alt": "Slither Hostage — Main menu",
+        "caption": "Main menu — The title appears on a television beside the game menu."
+      },
+      {
+        "path": "/projects/slither-hostage/map-selection.webp",
+        "alt": "Slither Hostage — Map selection",
+        "caption": "Map selection — Players choose one of four environments."
+      },
+      {
+        "path": "/projects/slither-hostage/controls.webp",
+        "alt": "Slither Hostage — Controls",
+        "caption": "Controls — Keyboard instructions for steering, boosting, braking and pausing."
+      },
+      {
+        "path": "/projects/slither-hostage/options.webp",
+        "alt": "Slither Hostage — Sound settings",
+        "caption": "Sound settings — Players can toggle background music and sound effects separately."
+      },
+      {
+        "path": "/projects/slither-hostage/rocky-ridge.webp",
+        "alt": "Slither Hostage — Rocky Ridge",
+        "caption": "Rocky Ridge — The snake navigates between rocks and cacti in the desert."
+      },
+      {
+        "path": "/projects/slither-hostage/groovy-grassland.webp",
+        "alt": "Slither Hostage — Groovy Grassland",
+        "caption": "Groovy Grassland — Trees and boulders interrupt the path across the grass."
+      },
+      {
+        "path": "/projects/slither-hostage/frosty-field.webp",
+        "alt": "Slither Hostage — Frosty Field",
+        "caption": "Frosty Field — The minimap shows the obstacles on the ice."
+      },
+      {
+        "path": "/projects/slither-hostage/volcanic-valley.webp",
+        "alt": "Slither Hostage — Volcanic Valley",
+        "caption": "Volcanic Valley — The player approaches food on a field surrounded by lava."
+      },
+      {
+        "path": "/projects/slither-hostage/pause.webp",
+        "alt": "Slither Hostage — Pause menu",
+        "caption": "Pause menu — The stage, score and remaining time stay visible behind the menu."
+      },
+      {
+        "path": "/projects/slither-hostage/game-over.webp",
+        "alt": "Slither Hostage — Game over",
+        "caption": "Game over — Players can try again or return to the main menu."
+      },
+      {
+        "path": "/projects/slither-hostage/escape.webp",
+        "alt": "Slither Hostage — Escape",
+        "caption": "Escape — The victory screen appears after the player reaches the portal."
+      }
+    ],
+    "featured": false,
+    "institution": "NTU",
+    "team": "Group",
+    "category": "Game development",
+    "tech": [
+      "Unity",
+      "C#"
+    ],
+    "description": "A 3D survival game built in Unity for NTU’s IM2073 course. Players steer a growing snake through three timed stages while predators track their movements.",
+    "approach": "The snake grows with every pickup and keeps its length between stages. As space gets tighter, players have to avoid obstacles, predators and their own tail. Collecting 30 pieces of food and entering the portal completes the game.",
+    "source": "https://github.com/ysjsean/SlitherHostage3DGame",
+    "report": "https://github.com/ysjsean/SlitherHostage3DGame/blob/master/Extra/IDP_Report_SlitherHostage_IP03_Group13Khai_Ming_&_Sean.pdf",
+    "role": "I wrote the C# scripts for the game logic, managed the flow between stages and added enemies that track the player. My teammate Tan Khai Ming designed the environments, models and interface.",
+    "cardSummary": "Steer a growing snake through three timed stages while predators track your movements.",
+    "schedule": "Jan – Feb 2022"
+  }
+]

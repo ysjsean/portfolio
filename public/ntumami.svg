@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" role="img" aria-labelledby="title">
+<title id="title">NTUmami illustration of a campus food stall, noodle bowl and pickup ticket</title>
+<defs>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#9285b8" opacity=".28"/></pattern>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#30273f"/><stop offset="1" stop-color="#211e32"/></linearGradient>
+</defs>
+<path fill="url(#bg)" d="M0 0h800v430H0z"/>
+<path fill="url(#dots)" d="M0 0h800v430H0z"/>
+<ellipse cx="404" cy="360" rx="303" ry="19" fill="#19172a"/>
+<g stroke="#201c30" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="137" y="118" width="344" height="226" rx="9" fill="#be9ee2"/>
+<rect x="161" y="149" width="296" height="145" fill="#3e344f"/>
+<rect x="166" y="61" width="285" height="71" rx="13" fill="#ffefd6"/>
+<text x="308" y="109" fill="#30273f" stroke="none" text-anchor="middle" font-family="Arial,sans-serif" font-size="41" font-weight="bold" letter-spacing="-2">NTUmami</text>
+<path d="M142 129h334l30 52H112Z" fill="#ffab75"/>
+<path d="M190 132h46l-9 46h-56zM285 132h47l4 46h-55zM381 132h47l19 46h-56z" fill="#fff1d6" stroke="none"/>
+<path d="M112 181h394v9q-28 42-56 0-28 42-56 0-28 42-56 0-28 42-56 0-28 42-56 0-29 42-57 0-29 42-57 0Z" fill="#ff986d"/>
+<path d="M183 237h72m-72 19h46" stroke="#ceb1ed" stroke-width="7"/>
+<rect x="114" y="281" width="390" height="24" rx="7" fill="#f9dfbf"/>
+<path d="M171 326h102" stroke="#9274af"/>
+<g transform="rotate(8 583 175)">
+<path d="M505 83h162v57a12 12 0 0 0 0 24v101l-16-9-16 9-16-9-16 9-16-9-16 9-16-9-16 9-17-9-17 9V164a12 12 0 0 0 0-24Z" fill="#fff1d9"/>
+<path d="M522 152h127" stroke-dasharray="5 8" stroke-width="3"/>
+<text x="586" y="126" font-size="19" letter-spacing="3" font-family="monospace" font-weight="bold" fill="#30273f" stroke="none" text-anchor="middle">PICKUP</text>
+<circle cx="586" cy="202" r="31" fill="#84d5b6" stroke-width="4"/>
+<path d="m572 202 10 10 18-21" fill="none"/>
+</g>
+<path d="m443 289 91-86m-71 88 94-69" stroke="#ffbd81" stroke-width="7"/>
+<path d="M308 283q21-54 67-27 35-40 72 2 36-19 65 25" fill="#ffd28b"/>
+<circle cx="365" cy="268" r="28" fill="#fff3d8"/><circle cx="365" cy="268" r="13" fill="#ffae53" stroke="none"/>
+<path d="M290 278h246q-16 75-95 83h-56q-80-8-95-83Z" fill="#a68bdb"/>
+<path d="M308 299h209" stroke="#f6ddff"/>
+<path d="M391 222q-15-14 0-28m28 28q-15-14 0-28" fill="none" stroke="#ffefd6" stroke-width="4"/>
+</g>
+</svg>

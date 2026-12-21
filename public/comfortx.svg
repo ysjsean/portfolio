@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 432" role="img" aria-labelledby="title">
+<title id="title">ComfortX illustration of an ergonomic mouse and trade-in offer</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#dfece5"/><stop offset="1" stop-color="#adcec6"/></linearGradient>
+ <linearGradient id="shell" x1=".15" y1=".1" x2=".8" y2=".95"><stop stop-color="#666778"/><stop offset=".5" stop-color="#393949"/><stop offset="1" stop-color="#232332"/></linearGradient>
+ <pattern id="grip" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#ababbd" opacity=".45"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0h800v432H0z"/>
+<g fill="none" stroke="#719b94" opacity=".38"><circle cx="540" cy="217" r="184"/><circle cx="540" cy="217" r="155"/><path d="M540 0v432M319 217h481" stroke-dasharray="4 9"/></g>
+<g font-family="Arial,sans-serif" fill="#233938">
+<text x="58" y="139" font-weight="700" font-size="58" letter-spacing="-3">ComfortX</text>
+<text x="62" y="177" font-size="16" letter-spacing="4">ERGONOMIC MOUSE</text>
+</g>
+<g transform="translate(60 236)"><rect width="254" height="60" rx="30" fill="#f7fcf9" fill-opacity=".75"/><text x="127" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#233938">20% off with trade-in</text></g>
+<g transform="rotate(25 544 215)" stroke-linejoin="round">
+<path d="M448 131C464 6 629 8 661 144L689 264Q701 381 575 405Q438 419 428 311Q474 233 448 131" fill="#59877f" opacity=".38"/>
+<path d="M423 126C445 5 610 3 642 131L670 256Q683 368 551 388Q427 395 402 300Q449 220 423 126Z" fill="#202131" stroke="#171827" stroke-width="5"/>
+<path d="M426 124C445 7 609 6 641 132L658 242C683 356 544 405 490 337C461 301 503 241 471 197Z" fill="url(#shell)" stroke="#242535" stroke-width="4"/>
+<path d="M424 127Q465 163 479 209Q496 245 470 303L420 322Q400 304 412 281Q443 204 424 127" fill="url(#grip)"/>
+<g stroke="#171825" stroke-width="5" fill="none" stroke-linecap="round"><path d="M523 39L545 182M476 202Q550 163 650 188"/><path d="M444 189l6 23m3 14-1 23" stroke="#ab9bcf" stroke-width="7"/></g>
+<rect x="519" y="81" width="27" height="63" rx="13" fill="#a69bc6" stroke="#202131" stroke-width="7" transform="rotate(-9 533 113)"/>
+<path d="m553 284 29 27m-2-30-23 33" stroke="#adcfc7" stroke-width="5" stroke-linecap="round"/>
+</g></svg>

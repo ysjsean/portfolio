@@ -1,0 +1,630 @@
+.studio {
+  --surface: color-mix(in srgb, var(--bg) 96%, var(--ink));
+  --accent-bg: color-mix(in srgb, var(--a) 15%, var(--bg));
+  --edge: color-mix(in srgb, var(--ink) 15%, transparent);
+  padding: 16px 0 64px;
+  font-size: 16px;
+}
+.studio fieldset,
+.edLayout > *,
+.edPanel > * {
+  min-width: 0;
+}
+.studio :is(h1, h2) {
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -0.035em;
+}
+.studio.edLogin {
+  display: grid;
+  place-items: center;
+  min-height: 75svh;
+  padding: 32px 0;
+}
+.edLogin form {
+  display: grid;
+  gap: 20px;
+  width: min(100%, 440px);
+  min-width: 0;
+  padding: clamp(18px, 4vw, 36px);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+}
+.studio.edLogin h1 {
+  font: normal clamp(26px, 7.5vw, 38px)/1.15 var(--display);
+  overflow-wrap: normal;
+}
+.edLogin input:not([type="checkbox"]) {
+  background: var(--bg);
+  font-size: 16px;
+}
+.studio.edLogin button.edPrimary {
+  min-height: 46px;
+}
+.edLogin output:empty {
+  display: none;
+}
+.studio .edBar h1 {
+  font: normal clamp(34px, 3.3vw, 50px)/1.1 var(--display);
+  letter-spacing: -0.04em;
+}
+.edBar,
+.edHeading,
+.edListHead,
+.edActions,
+.edLocal,
+.edTabs,
+.edSort,
+.edToggle,
+.edHeading > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.edBar,
+.edHeading,
+.edListHead {
+  justify-content: space-between;
+}
+.edBar {
+  position: sticky;
+  top: 71px;
+  background: var(--bg);
+  z-index: 6;
+  padding: 18px 0 22px;
+  flex-wrap: wrap;
+}
+.edLocal {
+  font: 600 12px/1.4 monospace;
+  color: var(--a);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  gap: 7px;
+}
+.edActions {
+  flex-wrap: wrap;
+}
+.edActions output {
+  font-size: 14px;
+  color: var(--muted);
+  margin-right: 8px;
+  max-width: 32ch;
+}
+.edActions output.dirty {
+  color: var(--a);
+}
+.studio button:not(.edPreview button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.4;
+  font-weight: 600;
+  border-radius: 10px;
+  font-size: 15px;
+  min-height: 40px;
+}
+.studio button svg {
+  flex: none;
+}
+.studio button.edPrimary {
+  color: var(--bg);
+  background: var(--a);
+  border-color: var(--a);
+}
+.studio .edPrimary:hover {
+  background: var(--ink);
+}
+.edTabs {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--line);
+  gap: clamp(6px, 1.3vw, 24px);
+  scrollbar-color: var(--line) transparent;
+}
+.studio .edTabs button[role] {
+  position: relative;
+  color: var(--muted);
+  background: none;
+  padding: 13px 6px;
+  border-radius: 0;
+  white-space: nowrap;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  min-height: 48px;
+}
+.studio .edTabs button[aria-selected="true"] {
+  color: var(--a);
+  border-color: var(--a);
+}
+.studio .edTabs button:hover {
+  color: var(--ink);
+}
+.studio .edTabs button:focus-visible {
+  outline-offset: -4px;
+}
+.edTabs button svg,
+.edActions svg {
+  width: 18px;
+  height: 18px;
+}
+.edLayout {
+  display: grid;
+  grid-template-columns: clamp(265px, 28%, 348px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 2.1vw, 34px);
+  margin-top: 26px;
+}
+.edLayout.edSingle {
+  grid-template-columns: 1fr;
+}
+.edCard,
+.edList,
+.edEmpty {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+}
+.edList {
+  padding: 12px;
+  position: sticky;
+  top: 205px;
+  max-height: calc(100dvh - 224px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.edListHead {
+  padding: 2px 6px 12px;
+}
+.studio .edListHead h2 {
+  font: 600 18px var(--body);
+}
+.edListHead h2 span,
+.edTabs button span {
+  font: 600 13px var(--body);
+  background: var(--accent-bg);
+  color: var(--a);
+  border-radius: 20px;
+  padding: 3px 7px;
+  vertical-align: middle;
+}
+.studio .edListHead button {
+  padding: 6px 10px;
+  min-height: 34px;
+  color: var(--a);
+  border: 0;
+}
+.studio .sortable {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 0;
+  border-color: var(--edge);
+}
+.studio .edList .sortable {
+  border: none;
+  padding: 0 4px 0 0;
+  border-radius: 12px;
+  margin-bottom: 4px;
+  gap: 0;
+}
+.studio .edList .sortable:has([aria-pressed="true"]) {
+  background: var(--accent-bg);
+  box-shadow: inset 3px 0 var(--a);
+}
+.studio .edList .sortable:hover {
+  background: var(--p);
+}
+.studio .edList button.edEntry {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  padding: 13px 8px 13px 12px;
+  justify-content: flex-start;
+  background: none;
+  border: none;
+  gap: 10px;
+}
+.edEntry img,
+.edEntry > svg:first-child {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: var(--bg);
+  flex: none;
+  object-fit: cover;
+}
+.edEntry > svg:first-child {
+  padding: 11px;
+  color: var(--a);
+}
+.edEntry > span {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.edEntry strong {
+  font-size: 15px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.edEntry > span > span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.edStar {
+  width: 13px;
+  fill: var(--a);
+  color: var(--a);
+}
+.edSort {
+  display: grid;
+  gap: 0;
+  grid-template-columns: 16px 27px;
+  color: var(--muted);
+}
+.edSort > span {
+  grid-row: span 2;
+  cursor: grab;
+  display: flex;
+}
+.studio .edSort button[aria-label] {
+  padding: 0;
+  border: 0;
+  min-height: 28px;
+}
+.edCard {
+  padding: clamp(20px, 2.15vw, 34px);
+}
+.edHeading {
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.studio .edHeading h2 {
+  font: 700 clamp(22px, 2vw, 30px)/1.25 var(--body);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.edHeading > div {
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.edToggle {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--muted);
+  gap: 8px;
+}
+.edToggle input {
+  appearance: none;
+  cursor: pointer;
+  width: 34px;
+  height: 20px;
+  border-radius: 99px;
+  background: var(--edge);
+  padding: 3px;
+}
+.edToggle input:checked {
+  background: var(--a);
+}
+.edToggle input:before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.edToggle input:checked:before {
+  transform: translateX(14px);
+  background: var(--bg);
+}
+.edPanel {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+.edPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.edPair > :only-child {
+  grid-column: 1/-1;
+}
+.edPanel label,
+.edRich > b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  min-width: 0;
+}
+.studio :is(input:not([type="checkbox"]), select, textarea, .tiptap) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 7px 0 0;
+  padding: 11px 13px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--body);
+}
+.studio :is(input, textarea, select, .tiptap):focus-visible {
+  outline: 2px solid var(--a);
+  outline-offset: 2px;
+}
+.studio textarea {
+  min-height: 102px;
+  resize: vertical;
+  field-sizing: content;
+}
+.edHelp,
+.edUpload > span {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.edRich .row {
+  gap: 6px;
+  margin: 12px 0;
+}
+.edRich .tiptap {
+  min-height: 225px;
+}
+.edPanel .edUpload {
+  text-align: center;
+  background: var(--accent-bg);
+  padding: 24px;
+  border: 1px dashed var(--a);
+  border-radius: 14px;
+  cursor: pointer;
+  position: relative;
+}
+.edUpload > svg {
+  margin: 0 auto 8px;
+  width: 26px;
+  height: 26px;
+  color: var(--a);
+}
+.edUpload input[type="file"] {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  cursor: pointer;
+}
+.edUpload:focus-within {
+  outline: 2px solid var(--a);
+}
+.edPhoto {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(105px, 27%) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.edPhoto img {
+  width: 100%;
+  aspect-ratio: 1.3;
+  object-fit: contain;
+  background: var(--bg);
+  border-radius: 10px;
+}
+.edPhoto span {
+  display: block;
+  margin-top: 6px;
+  color: var(--a);
+  font-size: 14px;
+}
+.edPhoto label {
+  margin-bottom: 10px;
+}
+.studio .edPanel button.edRemove {
+  color: color-mix(in srgb, #ff5b61 65%, var(--ink));
+  font-size: 14px;
+  justify-self: start;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+}
+.edRemove:hover {
+  text-decoration: underline;
+}
+.edEmpty {
+  padding: 36px;
+}
+.studio select.edPicker {
+  display: none;
+}
+.edPreview .split {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+.edPreview .pageTitle {
+  font-size: clamp(30px, 4vw, 60px);
+}
+@media (max-width: 1000px) {
+  .edBar {
+    position: static;
+  }
+  .edLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .edList {
+    position: static;
+    max-height: none;
+    padding: 12px 16px;
+  }
+  .edListHead {
+    padding: 0;
+  }
+  .studio select.edPicker {
+    display: block;
+  }
+  .studio .edList .sortable:not(:has([aria-pressed="true"])) {
+    display: none;
+  }
+  .studio .edList .sortable:has([aria-pressed="true"]) {
+    background: none;
+    box-shadow: none;
+    margin: 2px 0 0;
+    padding: 0;
+    justify-content: end;
+  }
+  .studio .edList .sortable button.edEntry {
+    display: none;
+  }
+  .edList .edSort {
+    display: flex;
+  }
+  .edList .edSort > span {
+    display: none;
+  }
+  .edList .edSort button {
+    width: 40px;
+  }
+  .edList .edSort:before {
+    content: "Reorder";
+    font-size: 13px;
+  }
+}
+@media (max-width: 650px) {
+  .studio {
+    padding-top: 0;
+  }
+  .edActions {
+    width: 100%;
+    gap: 8px;
+  }
+  .edActions output {
+    order: 3;
+    max-width: none;
+    width: 100%;
+  }
+  .studio .edActions button {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  .edPair,
+  .edPhoto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .edCard {
+    padding: 16px;
+  }
+  .edHeading > div {
+    gap: 8px 12px;
+  }
+  .edToggle {
+    font-size: 13px;
+  }
+  .edBar {
+    padding-bottom: 8px;
+  }
+  .edPanel .sortable {
+    align-items: start;
+  }
+  .edTabs {
+    gap: 10px;
+  }
+  .edPanel .edSort {
+    grid-template-columns: 28px;
+  }
+  .edPanel .edSort > span {
+    display: none;
+  }
+}
+
+.edSectionPicker {
+  display: none;
+}
+.edList .edEntry .edStar {
+  margin-left: auto;
+}
+@media (max-width: 900px) {
+  .studio fieldset > .edTabs {
+    display: none;
+  }
+  .edSectionPicker {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .studio .edSectionPicker select {
+    flex: 1;
+    margin: 0;
+    color: var(--ink);
+    background: var(--surface);
+  }
+  .edLayout {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 650px) {
+  .studio .edCard .edTabs {
+    gap: 0;
+    justify-content: space-between;
+    overflow: visible;
+  }
+  .studio .edCard .edTabs button[role] {
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 1px;
+    font-size: clamp(11px, 3.1vw, 14px);
+    font-weight: 500;
+    min-width: 0;
+    flex: 1;
+  }
+  .edCard .edTabs button span {
+    position: absolute;
+    top: 0;
+    left: calc(50% + 6px);
+    padding: 1px 4px;
+    font-size: 10px;
+    background: var(--p);
+  }
+  .edActions output {
+    font-size: 13px;
+  }
+  .studio .edBar h1 {
+    font-size: 30px;
+  }
+  .studio .edBar {
+    gap: 10px;
+  }
+  .edPanel {
+    margin-top: 18px;
+  }
+  .edList .edSort {
+    gap: 6px;
+  }
+  .studio .edList .edSort button[aria-label] {
+    min-height: 36px;
+  }
+  .edList .edSort:before {
+    margin-right: auto;
+  }
+  .studio .edList .sortable:has([aria-pressed="true"]) {
+    margin-bottom: -6px;
+  }
+}
