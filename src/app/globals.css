@@ -1972,13 +1972,13 @@ body:has(.navPending) header::before {
   }
   .roleLive {
     display: block;
+    white-space: pre-wrap;
   }
+  /* Keep upcoming letters out of the text width so one cursor follows the reveal. */
   .roleLetter {
-    position: relative;
-    animation: typeGlyph steps(1) backwards;
+    animation: revealRoleLetter 1ms steps(1) backwards;
   }
-  .roleLive:not(:has(.roleLetter))::after,
-  .roleLetter::after {
+  .roleLive::after {
     content: "";
     display: inline-block;
     width: 2px;
@@ -1988,25 +1988,11 @@ body:has(.navPending) header::before {
     background: currentColor;
     animation: roleBlink 0.95s steps(1) infinite;
   }
-  .roleLetter::after {
-    position: absolute;
-    left: 100%;
-    bottom: 0.12em;
-    animation-delay: inherit;
-  }
-  .roleLetter:not(:last-child)::after {
-    animation-name: roleStep;
-    animation-duration: inherit;
-    animation-iteration-count: 1;
-    animation-fill-mode: both;
-  }
 }
-@keyframes roleStep {
+@keyframes revealRoleLetter {
   from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
+    font-size: 0;
+    visibility: hidden;
   }
 }
 @keyframes roleBlink {

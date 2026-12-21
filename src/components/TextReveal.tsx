@@ -102,10 +102,7 @@ function RotatingTitle({ text }: { text: string }) {
             <span
               key={i}
               className="roleLetter"
-              style={{
-                animationDelay: i * typeMs + "ms",
-                animationDuration: typeMs + "ms",
-              }}
+              style={{ animationDelay: i * typeMs + "ms" }}
             >
               {letter}
             </span>
