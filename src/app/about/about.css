@@ -307,6 +307,8 @@
   color: var(--a);
 }
 .degreeMeta time {
+  flex-shrink: 0;
+  white-space: nowrap;
   margin-left: auto;
   font: italic 1.55rem var(--display);
 }
