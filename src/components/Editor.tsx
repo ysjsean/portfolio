@@ -1,6 +1,6 @@
 "use client";
 import { cleanEntry } from "@/lib/cleanEntry";
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { type Entry, type Kind, kinds, volunteerGroups } from "@/lib/content";
 import { upload } from "@/lib/images";
@@ -136,6 +136,8 @@ export default function Editor({
   logout?: () => void;
 }) {
   const [current, setRevision] = useState(revision);
+  const confirmation = useRef<HTMLDialogElement>(null);
+  const [publishing, setPublishing] = useState(false);
   const [rows, set] = useState(initial),
     [kind, choose] = useState<Kind>("project"),
     [position, select] = useState(0),
@@ -181,15 +183,11 @@ export default function Editor({
     }
   }
   function save(publish: boolean) {
-    if (
-      publish &&
-      deploy &&
-      !confirm(
-        "Publish visible entries, photos, résumé and video to your production site?",
-      )
-    )
-      return;
     return run(async () => {
+      if (publish && deploy) {
+        setPublishing(true);
+        message("Saving visible entries to Supabase…");
+      }
       if (cloud) {
         if (
           rows.some((r) => !r.name.trim() || !/^[a-z0-9-]+$/.test(r.slug)) ||
@@ -205,6 +203,7 @@ export default function Editor({
         setRevision(data);
         mark(false);
         if (publish && deploy) {
+          message("Snapshot saved. Requesting a Vercel build…");
           try {
             const { data: auth } = await cloud.auth.getSession();
             if (!auth.session) throw Error("Sign in again.");
@@ -312,26 +311,33 @@ export default function Editor({
             </div>
             <h1>Portfolio editor</h1>
           </div>
+          {logout && (
+            <button
+              onClick={() => {
+                if (!dirty || confirm("Discard unsaved changes?")) logout();
+              }}
+            >
+              Sign out
+            </button>
+          )}
           <div className="edActions">
-            <output className={dirty ? "dirty" : ""}>
+            <output className={dirty ? "dirty" : ""} aria-live="polite">
               {busy
                 ? "Working…"
                 : status || (dirty ? "Unsaved changes" : "No unsaved changes")}
             </output>
-            {logout && (
-              <button
-                onClick={() => {
-                  if (!dirty || confirm("Discard unsaved changes?")) logout();
-                }}
-              >
-                Sign out
-              </button>
-            )}
             <button onClick={() => save(false)}>
               <FiSave />
               Save draft
             </button>
-            <button className="edPrimary" onClick={() => save(true)}>
+            <button
+              className="edPrimary"
+              onClick={() => {
+                if (!deploy) return save(true);
+                setPublishing(false);
+                confirmation.current?.showModal();
+              }}
+            >
               <FiUploadCloud />
               {deploy
                 ? "Publish to Vercel"
@@ -722,6 +728,45 @@ export default function Editor({
           )}
         </div>
       </fieldset>
+      {deploy && (
+        <dialog
+          ref={confirmation}
+          className="edConfirm"
+          aria-labelledby="publish-title"
+        >
+          <h2 id="publish-title">
+            {publishing ? "Publishing status" : "Publish to your live site?"}
+          </h2>
+          {publishing ? (
+            <>
+              <p role="status">{status}</p>
+              <button onClick={() => confirmation.current?.close()}>
+                Close
+              </button>
+            </>
+          ) : (
+            <>
+              <p>
+                This saves your changes and asks Vercel to rebuild the site with
+                all visible entries, photos, résumé and video. The current site
+                stays online during the build.
+              </p>
+              <div>
+                <button onClick={() => confirmation.current?.close()}>
+                  Cancel
+                </button>
+                <button
+                  className="edPrimary"
+                  disabled={busy}
+                  onClick={() => save(true)}
+                >
+                  Confirm publish
+                </button>
+              </div>
+            </>
+          )}
+        </dialog>
+      )}
     </div>
   );
 }

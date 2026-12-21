@@ -85,6 +85,29 @@
 }
 .edActions {
   flex-wrap: wrap;
+  margin-left: auto;
+}
+.edBar > button {
+  order: 1;
+}
+.studio .edConfirm {
+  width: min(440px, 92vw);
+  padding: 24px;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+}
+.studio .edConfirm h2 {
+  font-size: 24px;
+}
+.edConfirm p {
+  margin: 16px 0 22px;
+  color: var(--muted);
+}
+.edConfirm > div {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 .edActions output {
   font-size: 14px;
@@ -462,7 +485,22 @@
 }
 @media (max-width: 1000px) {
   .edBar {
-    position: static;
+    display: contents;
+  }
+  .edBar > button {
+    margin-top: 8px;
+  }
+  .edActions {
+    position: sticky;
+    top: 72px;
+    z-index: 6;
+    padding: 10px 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--edge);
+    margin-bottom: 14px;
+  }
+  .studio :is(input, textarea, select, [contenteditable]) {
+    scroll-margin-top: 190px;
   }
   .edLayout {
     grid-template-columns: minmax(0, 1fr);
@@ -520,7 +558,9 @@
     width: 100%;
   }
   .studio .edActions button {
-    padding: 9px 12px;
+    padding: 9px 5px;
+    flex: 1 1 auto;
+    gap: 5px;
     font-size: 14px;
   }
   .edPair,
