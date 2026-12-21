@@ -9,7 +9,7 @@ import {
   readdirSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const projectArt = JSON.parse(
   readFileSync("src/data/project-art.json", "utf8"),
@@ -23,14 +23,14 @@ if (import.meta.main) {
   );
   prepareHosting(snapshot, entries);
 }
-export function prepareHosting(snapshot, entries, files = new Map()) {
+export function prepareHosting(snapshot, entries, files = new Map(), output) {
   function include(path) {
     if (
       !/^\/[a-zA-Z0-9_./ -]+\.(png|jpe?g|webp|svg|mp4|pdf)$/i.test(path) ||
       path.includes("..")
     )
       throw Error("Invalid asset path " + path);
-    files.set(path, "public" + path);
+    if (!files.has(path)) files.set(path, "public" + path);
   }
   for (const entry of entries) {
     if (entry.video) include(entry.video);
@@ -49,6 +49,7 @@ export function prepareHosting(snapshot, entries, files = new Map()) {
     const art = projectArt.includes(entry.slug) ? entry.slug : "timetable";
     include("/" + art + ".svg");
   }
+  const localResume = !files.has("/resume/Sean-Young.pdf");
   for (const path of [
     "/social-preview.png",
     "/sean-young.svg",
@@ -56,7 +57,7 @@ export function prepareHosting(snapshot, entries, files = new Map()) {
     "/resume/page-1.png",
   ])
     include(path);
-  for (const name of (existsSync("public/resume")
+  for (const name of (localResume && existsSync("public/resume")
     ? readdirSync("public/resume")
     : []
   ).filter((n) => /^page-\d+\.png$/.test(n)))
@@ -64,7 +65,7 @@ export function prepareHosting(snapshot, entries, files = new Map()) {
   const missing = [...files.values()].filter((path) => !existsSync(path));
   if (missing.length) throw Error("Missing files: " + missing.join(", "));
   mkdirSync(".archive", { recursive: true });
-  const out = mkdtempSync(".archive/hosting-");
+  const out = output ?? mkdtempSync(".archive/hosting-");
   for (const path of [
     "package.json",
     "package-lock.json",
@@ -100,6 +101,11 @@ export function prepareHosting(snapshot, entries, files = new Map()) {
         ].includes(name);
       },
     });
+  // This standalone package already contains its verified snapshot.
+  writeFileSync(
+    join(out, "vercel.json"),
+    JSON.stringify({ framework: "nextjs", buildCommand: "npm run build" }),
+  );
   writeFileSync(
     join(out, "src/data/seed.json"),
     JSON.stringify(entries, null, 2) + "\n",
@@ -107,7 +113,8 @@ export function prepareHosting(snapshot, entries, files = new Map()) {
   for (const [path, source] of files) {
     const target = join(out, "public", path);
     mkdirSync(dirname(target), { recursive: true });
-    copyFileSync(source, target);
+    if (source !== target && resolve(source) !== resolve(target))
+      copyFileSync(source, target);
   }
   console.log(
     out,
@@ -117,4 +124,5 @@ export function prepareHosting(snapshot, entries, files = new Map()) {
     files.size,
     "assets. Review before publishing.",
   );
+  return out;
 }

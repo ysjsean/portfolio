@@ -4,7 +4,7 @@ import { FiLock } from "react-icons/fi";
 import Editor from "@/components/Editor";
 import { connect, load, type Db } from "@/lib/supabase";
 
-export default function Login() {
+export default function Login({ deploy }: { deploy: boolean }) {
   const [session, setSession] = useState<{
     db: Db;
     draft: NonNullable<Awaited<ReturnType<typeof load>>>;
@@ -14,6 +14,7 @@ export default function Login() {
   if (session)
     return (
       <Editor
+        deploy={deploy}
         initial={session.draft.rows}
         cloud={session.db}
         revision={session.draft.revision}

@@ -126,11 +126,13 @@ export default function Editor({
   initial,
   cloud,
   revision,
+  deploy,
   logout,
 }: {
   initial: Entry[];
   cloud?: Db;
   revision?: number;
+  deploy?: boolean;
   logout?: () => void;
 }) {
   const [current, setRevision] = useState(revision);
@@ -179,6 +181,14 @@ export default function Editor({
     }
   }
   function save(publish: boolean) {
+    if (
+      publish &&
+      deploy &&
+      !confirm(
+        "Publish visible entries, photos, résumé and video to your production site?",
+      )
+    )
+      return;
     return run(async () => {
       if (cloud) {
         if (
@@ -194,6 +204,28 @@ export default function Editor({
         if (error) throw Error(error.message);
         setRevision(data);
         mark(false);
+        if (publish && deploy) {
+          try {
+            const { data: auth } = await cloud.auth.getSession();
+            if (!auth.session) throw Error("Sign in again.");
+            const response = await fetch("/api/local/deploy", {
+              method: "POST",
+              headers: {
+                "x-portfolio": "local",
+                "Content-Type": "application/json",
+                Authorization: "Bearer " + auth.session.access_token,
+              },
+              body: JSON.stringify({ revision: data }),
+            });
+            if (!response.ok) throw Error(await response.text());
+            message(
+              "Vercel accepted the build. Check Deployments for its status.",
+            );
+          } catch (error) {
+            message("Snapshot saved. Deployment unconfirmed. " + String(error));
+          }
+          return;
+        }
         message(
           publish
             ? "Cloud snapshot saved. Rebuild to deploy."
@@ -294,7 +326,11 @@ export default function Editor({
             </button>
             <button className="edPrimary" onClick={() => save(true)}>
               <FiUploadCloud />
-              {cloud ? "Publish snapshot" : "Publish locally"}
+              {deploy
+                ? "Publish to Vercel"
+                : cloud
+                  ? "Publish snapshot"
+                  : "Publish locally"}
             </button>
           </div>
         </div>

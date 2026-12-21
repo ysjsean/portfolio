@@ -1,13 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import {
-  readFileSync,
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  writeFileSync,
-} from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 import { Writable } from "node:stream";
 
@@ -15,8 +9,8 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const types = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 const json = (f) => JSON.parse(readFileSync(f, "utf8"));
 const mode = process.argv[2] || "check";
-if (!["check", "import", "export"].includes(mode))
-  throw Error("Use check, import or export.");
+if (!["check", "import", "export", "files"].includes(mode))
+  throw Error("Use check, import, files or export.");
 
 async function login() {
   const db = createClient(
@@ -135,54 +129,32 @@ async function migrate(db, { draft, live, files }) {
   for (const [id, expected] of Object.entries({ draft, live })) {
     const actual = saved.data.find((row) => row.id === id)?.entries;
     if (!isDeepStrictEqual(actual, expected))
-      throw Error("Import committed but " + id + " did not match. Check the cloud editor before continuing.");
+      throw Error(
+        "Import committed but " +
+          id +
+          " did not match. Check the cloud editor before continuing.",
+      );
   }
   const inventory = await storage.list("", { limit: 1000 });
   if (inventory.error) throw inventory.error;
   const names = new Set(inventory.data.map((file) => file.name));
   if ([...files.keys()].some((name) => !names.has(name)))
-    throw Error("Import committed but the storage listing is incomplete. Check the cloud editor.");
+    throw Error(
+      "Import committed but the storage listing is incomplete. Check the cloud editor.",
+    );
   console.log("Verified both snapshots and", files.size, "stored images.");
   console.log("Imported draft and live snapshot. No deployment was triggered.");
 }
-async function prepare(db) {
-  const { data, error } = await db
-    .from("portfolio")
-    .select("entries")
-    .eq("id", "live")
-    .single();
-  if (error) throw error;
-  mkdirSync(".archive", { recursive: true });
-  const dir = mkdtempSync(".archive/cloud-");
-  const files = new Map();
-  for (const entry of data.entries) {
-    if (entry.visible !== true) throw Error("Unexpected hidden entry.");
-    for (const image of entry.images) {
-      const name = image.path;
-      if (!/^[a-f0-9]{64}\.(webp|jpg|png)$/.test(name))
-        throw Error("Invalid storage key.");
-      image.path = "/media/" + name;
-      delete image.url;
-      if (files.has(image.path)) continue;
-      const res = await db.storage.from("portfolio-media").download(name);
-      if (res.error) throw res.error;
-      const bytes = Buffer.from(await res.data.arrayBuffer());
-      if (hash(bytes) !== name.split(".")[0])
-        throw Error("Image integrity check failed.");
-      const file = dir + "/" + name;
-      writeFileSync(file, bytes);
-      files.set(image.path, file);
-    }
-  }
-  const { prepareHosting } = await import("./prepare-hosting.mjs");
-  prepareHosting("Supabase", data.entries, files);
-}
-const local = mode === "export" ? null : plan();
+import { prepare } from "./snapshot.mjs";
+const local = ["import", "check"].includes(mode) ? plan() : null;
 if (mode !== "check") {
   const db = await login();
   try {
     if (local) await migrate(db, local);
-    else await prepare(db);
+    else if (mode === "files") {
+      const { uploadFiles } = await import("./release-files.mjs");
+      await uploadFiles(db);
+    } else await prepare(db);
   } finally {
     await db.auth.signOut({ scope: "local" });
   }

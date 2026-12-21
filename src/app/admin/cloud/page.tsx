@@ -5,5 +5,7 @@ import Login from "./Login";
 export const metadata = { title: "Cloud editor", robots: { index: false } };
 export default function CloudAdmin() {
   if (!localEnabled) notFound();
-  return <Login />;
+  return (
+    <Login deploy={Boolean(process.env.PORTFOLIO_VERCEL_PROJECT_ID?.trim())} />
+  );
 }
