@@ -208,15 +208,22 @@ export default function Editor({
           try {
             const { data: auth } = await cloud.auth.getSession();
             if (!auth.session) throw Error("Sign in again.");
-            const response = await fetch("/api/local/deploy", {
-              method: "POST",
-              headers: {
-                "x-portfolio": "local",
-                "Content-Type": "application/json",
-                Authorization: "Bearer " + auth.session.access_token,
+            const response = await fetch(
+              process.env.NODE_ENV === "development"
+                ? "/api/local/deploy"
+                : "/api/publish",
+              {
+                method: "POST",
+                headers: {
+                  ...(process.env.NODE_ENV === "development"
+                    ? { "x-portfolio": "local" }
+                    : {}),
+                  "Content-Type": "application/json",
+                  Authorization: "Bearer " + auth.session.access_token,
+                },
+                body: JSON.stringify({ revision: data }),
               },
-              body: JSON.stringify({ revision: data }),
-            });
+            );
             if (!response.ok) throw Error(await response.text());
             message(
               "Vercel accepted the build. Check Deployments for its status.",

@@ -78,9 +78,9 @@ test("only the public snapshot reaches the CLI", async () => {
     directory = cwd;
     assert.ok(args.includes("--prod") && args.includes(project.projectId));
     assert.equal(env.RESEND_API_KEY, undefined);
+    assert.ok(existsSync(join(cwd, "src/app/admin/cloud/Login.tsx")));
     for (const name of [
       ".env.local",
-      "src/app/admin",
       "src/app/api/local",
       ".local",
       "scripts/publish.mjs",

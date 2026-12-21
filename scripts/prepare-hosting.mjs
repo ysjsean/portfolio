@@ -93,12 +93,7 @@ export function prepareHosting(snapshot, entries, files = new Map(), output) {
           if (!lstatSync(file).isDirectory() && !/\.(tsx?|css)$/.test(name))
             return false;
         }
-        return ![
-          "src/app/admin",
-          "src/app/api/local",
-          "src/app/api/media",
-          "src/components/Editor.tsx",
-        ].includes(name);
+        return !["src/app/api/local", "src/app/api/media"].includes(name);
       },
     });
   // This standalone package already contains its verified snapshot.

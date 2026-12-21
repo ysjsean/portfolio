@@ -1,7 +1,5 @@
-src/app/admin/
 src/app/api/local/
 src/app/api/media/
-src/components/Editor.tsx
 .local/
 .archive/
 .env*

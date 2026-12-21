@@ -13,7 +13,7 @@ npm run dev
 
 Open the [portfolio](http://127.0.0.1:3000) or the [local editor](http://127.0.0.1:3000/admin). No cloud account or environment file is required to browse the site. Turbopack compiles routes on demand and the app warms up public pages in the background.
 
-**Keep the development server on loopback.** The local editor has no login. Do not expose it through a public tunnel. Production blocks the editor and its local APIs.
+**Keep the development server on loopback.** The local editor has no login. Do not expose it through a public tunnel. Production uses Supabase sign-in at /admin and blocks local file APIs.
 
 | Command                   | Purpose                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -73,13 +73,13 @@ A local checkout uses fallback illustrations until media is restored. These manu
 1. Run `npm run prepare:hosting` from the repository root. The script uses the local live snapshot when present, otherwise the seed. It stops if required assets are missing.
 2. Open the new `.archive/hosting-…` directory printed by the command. Review the public text, photos, résumé and video. Everything in its `public/` directory can be downloaded by visitors.
 3. Deploy only that prepared directory as a Next.js project. It includes the published content and media and omits the editor routes, drafts and local environment files. Use `npm ci` and `npm run build` on the host. For a self-hosted Node server, run `npm start` after building.
-4. Verify the site URL, `/robots.txt`, `/sitemap.xml`, media and contact form. Confirm `/admin`, `/api/local` and `/api/media` return 404 in production.
+4. Verify the site URL, `/robots.txt`, `/sitemap.xml`, media and contact form. Check that /admin shows sign-in and that /api/local and /api/media return 404.
 
 Repeat after publishing content changes. The root production preview uses the seed, so use the prepared directory to check the exact release when a local live snapshot exists.
 
 ## Optional Supabase workspace
 
-Keep the local editor and cloud editor separate. The public deployment excludes both.
+Keep the local editor and cloud editor separate. Only the authenticated cloud editor is available online.
 Use a dedicated project. Put the project URL and publishable key in the two Supabase variables in .env.local, then restart development. Never use a secret or service-role key here.
 
 1. In Supabase Authentication, turn off new user sign-ups and create your own confirmed email/password user under Users. Copy its UUID.
@@ -99,6 +99,12 @@ Connect the Vercel project to the GitHub repository with main as the production 
 3. Run `npm run cloud:verify` for a read-only download and checksum check. Push code to main for production. Other branches can produce Vercel previews using the same published content.
 4. Vercel runs `npm run build:cloud` via vercel.json. In the disposable checkout it downloads the published snapshot, verifies referenced assets and writes static copies before Next.js builds. A missing or corrupt asset fails the build so the previous deployment stays available. Visitors never fetch data from Supabase.
 5. Check Vercel Deployments after a push. Publishing a snapshot in Supabase alone does not push a Git commit. Use the editor button below for immediate content updates.
+
+## Edit online
+
+Visit /admin on the production domain. The login page is unlisted and excluded from indexing. Sign in with a Supabase account on the editors allowlist. Drafts and storage use the signed-in session and database access policies. Save before reloading since the session is in memory.
+
+In Vercel project settings, create a Git deploy hook for main. Store the URL as PORTFOLIO_DEPLOY_HOOK in Production only and redeploy. Treat it as a secret. Save draft keeps changes private. Publish to Vercel saves a live snapshot and asks the server to queue a rebuild. The server checks editor membership and the live revision before contacting Vercel. Without the hook, Publish snapshot saves the content for the next Git build. The local file editor remains development-only.
 
 ## Publish from the local cloud editor
 

@@ -11,5 +11,5 @@ export function proxy() {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/local/:path*", "/api/media/:path*"],
+  matcher: ["/api/local/:path*", "/api/media/:path*"],
 };
